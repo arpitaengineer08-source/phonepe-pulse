@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhonePe Pulse: self-test</title>
+<style>
+body{font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#110a22;color:#f1ecff;margin:0;padding:28px;max-width:860px}
+h1{font-size:22px;margin:0 0 4px}p{color:#a99ccf;margin:0 0 18px}
+.row{display:flex;gap:12px;padding:8px 12px;border-radius:10px;margin-bottom:6px;background:rgba(255,255,255,.05)}
+.ok b{color:#3ee6b4}.bad b{color:#ff6b8b}.warn b{color:#ffc857}.row b{flex:none;width:52px}
+#sum{margin:18px 0;font-size:18px;font-weight:700}a{color:#c4a3ff}
+</style></head><body>
+<h1>Self-test</h1><p>Open this page in any browser to check that it can run the dashboard correctly. Nothing is uploaded; everything runs locally.</p>
+<div id="out"></div><div id="sum"></div><p><a href="index.html">Open the dashboard</a></p>
+<script src="assets/data.js"></script><script src="assets/geo.js"></script><script src="assets/geo_districts.js"></script><script src="assets/engine.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'),pass=0,fail=0,warn=0;
+  function add(kind,msg){var d=document.createElement('div');d.className='row '+kind;d.innerHTML='<b>'+(kind==='ok'?'PASS':kind==='bad'?'FAIL':'WARN')+'</b><span></span>';d.lastChild.textContent=msg;out.appendChild(d);if(kind==='ok')pass++;else if(kind==='bad')fail++;else warn++;}
+  function t(c,m){add(c?'ok':'bad',m);}
+  function soft(c,m){add(c?'ok':'warn',m);}
+  var ua=navigator.userAgent; add('ok','Browser: '+ua);
+  try{
+    t(!!document.createElement('canvas').getContext('2d'),'Canvas 2D available');
+    t(typeof Promise!=='undefined'&&typeof Object.assign==='function','Modern JavaScript available');
+    soft(typeof ResizeObserver!=='undefined','ResizeObserver available (charts resize smoothly)');
+    soft(window.CSS&&CSS.supports&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')),'Frosted-glass effect supported');
+    soft((function(){try{localStorage.setItem('t','1');localStorage.removeItem('t');return true}catch(e){return false}})(),'localStorage works (theme is remembered)');
+    soft(!!(navigator.clipboard&&navigator.clipboard.writeText),'Clipboard API available (copy link)');
+    var D=window.PP_DATA,E=window.PPEngine;
+    t(!!D&&!!E,'Data bundle and engine loaded'); t(!!window.PP_GEO&&window.PP_GEO.features.length===36,'State map: 36 features');
+    t(!!window.PP_DGEO&&Object.keys(window.PP_DGEO).length>=30,'District map loaded for '+Object.keys(window.PP_DGEO||{}).length+' states');
+    var e=E.create(D),all=e.periodIdx('all','all');
+    t(all.length===20,'20 quarters (2018 Q1 to 2022 Q4)');
+    t(e.value(-1,'count',e.periodIdx(2022,4),-1)===12031197446,'2022 Q4 national transactions = 12,031,197,446 (matches source CSV)');
+    t(Math.round(e.value(-1,'amount',e.periodIdx(2022,4),-1)/1e9)===18915,'2022 Q4 national value = ~Rs 18,915 bn');
+    t(e.value(-1,'users',e.periodIdx(2022,'all'),-1)===e.value(-1,'users',e.periodIdx(2022,4),-1),'Users use period-end value, not a sum');
+    var yoy=e.growth(e.series(-1,'count',-1),'yoy'); t(yoy[0]===null&&yoy[4]>0,'Growth is blank where there is no earlier period');
+    var bad=0;for(var s=-1;s<e.NS;s++)['count','amount','users','ticket','tpu','vpu'].forEach(function(m){for(var ty=-1;ty<e.NT;ty++)e.series(s,m,ty).forEach(function(v){if(!isFinite(v))bad++;});});
+    t(bad===0,'No NaN or Infinity in any of '+(37*6*6*20)+' series points');
+    var ds=e.districtRows(-1,e.periodIdx(2022,'all')).reduce(function(a,r){return a+r.count;},0);
+    t(Math.abs(ds-e.value(-1,'count',e.periodIdx(2022,'all'),-1))<1,'District totals add up to state totals');
+  }catch(err){add('bad','Unexpected error: '+err.message);}
+  document.getElementById('sum').textContent=fail?('Some checks failed ('+fail+'). Try a recent Chrome, Edge, Firefox or Safari.'):('All good: '+pass+' checks passed'+(warn?', '+warn+' optional features unavailable (dashboard still works).':'.'));
+})();
+</script></body></html>

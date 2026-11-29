@@ -1,0 +1,54 @@
+districts in data: 732 | drawn on map: 718 | value covered: 94.6%
+Boundaries date from the 2011 census with later updates, so districts created after that are drawn as part of their parent or not at all.
+
+NO BOUNDARY  arunachal-pradesh  dibang valley district  (0.00% of latest-year value)
+NO BOUNDARY  delhi              central district  (1.78% of latest-year value)
+NO BOUNDARY  delhi              east district  (0.16% of latest-year value)
+NO BOUNDARY  delhi              new delhi district  (0.58% of latest-year value)
+NO BOUNDARY  delhi              north district  (0.18% of latest-year value)
+NO BOUNDARY  delhi              north east district  (0.13% of latest-year value)
+NO BOUNDARY  delhi              north west district  (0.20% of latest-year value)
+NO BOUNDARY  delhi              shahdara district  (0.14% of latest-year value)
+NO BOUNDARY  delhi              south district  (0.13% of latest-year value)
+NO BOUNDARY  delhi              south east delhi district  (0.25% of latest-year value)
+NO BOUNDARY  delhi              south west district  (0.16% of latest-year value)
+NO BOUNDARY  delhi              west district  (0.32% of latest-year value)
+NO BOUNDARY  maharashtra        mumbai suburban district  (1.37% of latest-year value)
+NO BOUNDARY  telangana          kumuram bheem asifabad district  (0.04% of latest-year value)
+fuzzy match  andhra-pradesh     spsr nellore district  ->  sps nellore
+fuzzy match  assam              marigaon district  ->  morigaon
+fuzzy match  assam              south salmara mancachar district  ->  south salmara mankachar
+fuzzy match  chhattisgarh       bemetara district  ->  bametara
+fuzzy match  chhattisgarh       gariyaband district  ->  gariaband
+fuzzy match  chhattisgarh       kabirdham district  ->  kabeerdham
+fuzzy match  gujarat            ahmadabad district  ->  ahmedabad
+fuzzy match  gujarat            aravallis district  ->  aravalli
+fuzzy match  gujarat            banas kantha district  ->  banaskantha
+fuzzy match  gujarat            chhotaudepur district  ->  chhota udaipur
+fuzzy match  gujarat            mahesana district  ->  mehsana
+fuzzy match  gujarat            panch mahals district  ->  panchmahal
+fuzzy match  gujarat            sabar kantha district  ->  sabarkantha
+fuzzy match  himachal-pradesh   lahul and spiti district  ->  lahaul and spiti
+fuzzy match  jammu-&-kashmir    bandipore district  ->  bandipora
+fuzzy match  jammu-&-kashmir    shopian district  ->  shopiyan
+fuzzy match  jharkhand          sahebganj district  ->  sahibganj
+fuzzy match  jharkhand          saraikela kharsawan district  ->  saraikelakharsawan
+fuzzy match  odisha             anugul district  ->  angul
+fuzzy match  odisha             jagatsinghapur district  ->  jagatsinghpur
+fuzzy match  odisha             jajapur district  ->  jajpur
+fuzzy match  odisha             nabarangpur district  ->  nabarangapur
+fuzzy match  punjab             firozepur district  ->  ferozepur
+fuzzy match  tamil-nadu         kallakkurichi district  ->  kallakurichi
+fuzzy match  tamil-nadu         kanniyakumari district  ->  kanyakumari
+fuzzy match  tamil-nadu         the nilgiris district  ->  nilgiris
+fuzzy match  telangana          jaya shankar bhalupally district  ->  jayashankar bhupalapally
+fuzzy match  telangana          mahbubnagar district  ->  mahabubnagar
+fuzzy match  telangana          peddapalle district  ->  peddapalli
+fuzzy match  telangana          rangareddy district  ->  ranga reddy
+fuzzy match  tripura            sepahijala district  ->  sipahijala
+fuzzy match  tripura            unakoti district  ->  unokoti
+fuzzy match  uttar-pradesh      bara banki district  ->  barabanki
+fuzzy match  uttar-pradesh      sant kabeer nagar district  ->  sant kabir nagar
+fuzzy match  uttar-pradesh      shravasti district  ->  shrawasti
+fuzzy match  west-bengal        darjiling district  ->  darjeeling
+fuzzy match  west-bengal        maldah district  ->  malda

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhonePe Pulse: Data Visualization & Exploration</title>
+<meta name="description" content="Interactive geo dashboard of India's digital payments, 2018 to 2022, built on the PhonePe Pulse dataset.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235f259f'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-9h7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+  <div class="splash-mark">
+    <svg viewBox="0 0 64 64" width="84" height="84"><rect width="64" height="64" rx="18" fill="#5f259f"/>
+      <path class="splash-pulse" d="M8 34h13l6-16 10 30 6-18h13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="splash-text">Loading payments data</div>
+  <div class="splash-bar"><i></i></div>
+</div>
+
+<div id="fatal" role="alert" hidden></div>
+<noscript><div class="fatal-static">This dashboard needs JavaScript. Open index.html in Chrome, Edge, Firefox or Safari.</div></noscript>
+
+<div class="shell">
+
+  <!-- ================= SIDEBAR / CONTROLS ================= -->
+  <aside class="side" id="side" aria-label="Dashboard controls">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#5f259f"/>
+        <path d="M8 34h13l6-16 10 30 6-18h13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>PhonePe Pulse</b><span>Data Visualization &amp; Exploration</span></div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="ctl-groups" id="controls"><!-- built by app.js --></div>
+
+    <div class="side-actions">
+      <button class="btn ghost" id="btnReset" type="button">Reset all filters</button>
+      <button class="btn solid" id="btnLink" type="button">Copy link to this view</button>
+    </div>
+    <p class="side-foot">Independent analysis of the public PhonePe Pulse dataset. Not an official PhonePe product.</p>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main" id="main">
+    <button class="filters-toggle" id="filtersToggle" type="button" aria-expanded="false" aria-controls="side">Filters</button>
+
+    <header class="head">
+      <div>
+        <h1 id="headline">&nbsp;</h1>
+        <p class="sub" id="subline">&nbsp;</p>
+      </div>
+      <div class="chips" id="chips"></div>
+    </header>
+    <div class="notes" id="notes" aria-live="polite"></div>
+
+    <!-- KPI strip -->
+    <section class="kpis" id="kpis" aria-label="Key performance indicators"></section>
+
+    <!-- Map + ranking -->
+    <section class="grid map-grid">
+      <article class="card map-card">
+        <div class="map-hero">
+          <div class="hero-period" id="heroPeriod">-</div>
+          <div class="hero-value" id="heroValue">-</div>
+          <div class="hero-sub" id="heroSub">-</div>
+        </div>
+        <div class="map-tools"><button class="map-reset" id="mapBack" type="button" hidden>&larr; All India</button><button class="map-reset" id="mapReset" type="button" title="Reset map view">Reset view</button></div>
+        <div class="map-note" id="mapNote" style="display:none"></div>
+        <div id="chMap" class="chart map"></div>
+        <div class="timeline">
+          <button class="play" id="btnPlay" type="button" aria-label="Play quarter by quarter">
+            <svg class="i-play" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" width="20" height="20"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+          </button>
+          <div class="scrub">
+            <input type="range" id="scrub" min="0" max="19" step="1" value="19" aria-label="Pick a quarter">
+            <div class="ticks" id="ticks"></div>
+          </div>
+          <div class="scrub-label" id="scrubLabel">All periods</div>
+        </div>
+      </article>
+
+      <article class="card rank-card">
+        <div class="card-head"><h2 id="rankTitle">Top states</h2><span class="hint" id="rankHint"></span></div>
+        <div id="chRank" class="chart rank"></div>
+      </article>
+    </section>
+
+    <!-- Trend + growth -->
+    <section class="grid two">
+      <article class="card">
+        <div class="card-head"><h2 id="trendTitle">Quarterly trend</h2><span class="hint" id="trendHint"></span></div>
+        <div id="chTrend" class="chart"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2 id="growthTitle">Growth rate</h2><span class="hint" id="growthHint"></span></div>
+        <div id="chGrowth" class="chart"></div>
+      </article>
+    </section>
+
+    <!-- Mix + brand -->
+    <section class="grid two">
+      <article class="card">
+        <div class="card-head"><h2 id="mixTitle">What people pay for</h2><span class="hint" id="mixHint"></span></div>
+        <div id="chMix" class="chart"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2 id="brandTitle">Phones in use</h2><span class="hint" id="brandHint"></span></div>
+        <div id="chBrand" class="chart"></div>
+      </article>
+    </section>
+
+    <!-- Seasonality + scatter -->
+    <section class="grid two">
+      <article class="card">
+        <div class="card-head"><h2 id="heatTitle">Year by quarter</h2><span class="hint" id="heatHint"></span></div>
+        <div id="chHeat" class="chart"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2>Reach vs. habit</h2><span class="hint" id="scatHint"></span></div>
+        <div id="chScatter" class="chart"></div>
+      </article>
+    </section>
+
+    <!-- Insights + table -->
+    <section class="grid insight-grid">
+      <article class="card">
+        <div class="card-head"><h2>What the data says</h2><span class="hint">Updates with your filters</span></div>
+        <ul class="insights" id="insights"></ul>
+      </article>
+      <article class="card table-card">
+        <div class="card-head"><h2 id="tableTitle">Drill-down</h2>
+          <button class="btn mini" id="btnCsv" type="button">Download CSV</button></div>
+        <div class="table-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <p><b>How to read the numbers.</b> Payment value and transactions are added up across the quarters you pick. Registered users are a running total, so they always show the end of the period and are never added. Ratios such as ticket size and transactions per user are calculated from totals. Growth shows a gap where no earlier period exists. District tables have no payment-type split, and brand data in the source ends at <span id="brandEnd">2022 Q1</span>.</p>
+      <p class="muted">Source: PhonePe Pulse (public dataset), 2018 Q1 to 2022 Q4. Currency in Indian rupees; 1 Cr = 10 million, 1 L = 100 thousand, 1 L Cr = 1 trillion.</p>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/echarts.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/geo.js"></script>
+<script src="assets/geo_districts.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
